@@ -70,7 +70,7 @@ namespace Pulumi.Consul
         ///     // Start our instance with the dynamic ami value
         ///     var webInstance = new Aws.Instance("web", new()
         ///     {
-        ///         Ami = web.Apply(getKeyPrefixResult =&gt; getKeyPrefixResult.Subkeys?.App_launch_ami),
+        ///         Ami = web.Apply(getKeyPrefixResult =&gt; getKeyPrefixResult.Subkeys["app/launch_ami"]),
         ///     });
         /// 
         /// });
@@ -138,7 +138,7 @@ namespace Pulumi.Consul
         ///     // Start our instance with the dynamic ami value
         ///     var webInstance = new Aws.Instance("web", new()
         ///     {
-        ///         Ami = web.Apply(getKeyPrefixResult =&gt; getKeyPrefixResult.Subkeys?.App_launch_ami),
+        ///         Ami = web.Apply(getKeyPrefixResult =&gt; getKeyPrefixResult.Subkeys["app/launch_ami"]),
         ///     });
         /// 
         /// });
@@ -206,7 +206,7 @@ namespace Pulumi.Consul
         ///     // Start our instance with the dynamic ami value
         ///     var webInstance = new Aws.Instance("web", new()
         ///     {
-        ///         Ami = web.Apply(getKeyPrefixResult =&gt; getKeyPrefixResult.Subkeys?.App_launch_ami),
+        ///         Ami = web.Apply(getKeyPrefixResult =&gt; getKeyPrefixResult.Subkeys["app/launch_ami"]),
         ///     });
         /// 
         /// });
@@ -373,6 +373,8 @@ Please use the token argument in the provider configuration")]
         /// block is provided.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Subkeys;
+        [Obsolete(@"The token argument has been deprecated and will be removed in a future release.
+Please use the token argument in the provider configuration")]
         public readonly string? Token;
         public readonly ImmutableDictionary<string, string> Var;
 
@@ -403,7 +405,9 @@ Please use the token argument in the provider configuration")]
             PathPrefix = pathPrefix;
             SubkeyCollection = subkeyCollection;
             Subkeys = subkeys;
+#pragma warning disable CS0618
             Token = token;
+#pragma warning restore CS0618
             Var = var;
         }
     }

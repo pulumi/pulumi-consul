@@ -26,6 +26,7 @@ namespace Pulumi.Consul.Outputs
         /// to attach to the key (defaults to 0).
         /// </summary>
         public readonly int? Flags;
+        [Obsolete(@"Using consul.Keys resource to *read* is deprecated; please use consul.Keys data source instead")]
         public readonly string? Name;
         /// <summary>
         /// This is the path in Consul that should be written to.
@@ -53,7 +54,9 @@ namespace Pulumi.Consul.Outputs
             Default = @default;
             Delete = delete;
             Flags = flags;
+#pragma warning disable CS0618
             Name = name;
+#pragma warning restore CS0618
             Path = path;
             Value = value;
         }

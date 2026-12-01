@@ -95,6 +95,7 @@ namespace Pulumi.Consul
         /// The raw configuration for this ACL auth method.
         /// </summary>
         [Output("config")]
+        [Obsolete(@"The config attribute is deprecated, please use `ConfigJson` instead.")]
         public Output<ImmutableDictionary<string, string>?> Config { get; private set; } = null!;
 
         /// <summary>

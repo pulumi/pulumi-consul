@@ -150,6 +150,7 @@ namespace Pulumi.Consul
         public Output<bool?> EnableTagOverride { get; private set; } = null!;
 
         [Output("external")]
+        [Obsolete(@"The external field has been deprecated and does nothing.")]
         public Output<bool?> External { get; private set; } = null!;
 
         /// <summary>
@@ -279,6 +280,7 @@ namespace Pulumi.Consul
         public Input<bool>? EnableTagOverride { get; set; }
 
         [Input("external")]
+        [Obsolete(@"The external field has been deprecated and does nothing.")]
         public Input<bool>? External { get; set; }
 
         [Input("meta")]
@@ -388,6 +390,7 @@ namespace Pulumi.Consul
         public Input<bool>? EnableTagOverride { get; set; }
 
         [Input("external")]
+        [Obsolete(@"The external field has been deprecated and does nothing.")]
         public Input<bool>? External { get; set; }
 
         [Input("meta")]

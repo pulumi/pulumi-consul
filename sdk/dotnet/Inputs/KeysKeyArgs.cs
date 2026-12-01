@@ -32,6 +32,7 @@ namespace Pulumi.Consul.Inputs
         public Input<int>? Flags { get; set; }
 
         [Input("name")]
+        [Obsolete(@"Using consul.Keys resource to *read* is deprecated; please use consul.Keys data source instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

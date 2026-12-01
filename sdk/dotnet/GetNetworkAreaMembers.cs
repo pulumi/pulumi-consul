@@ -228,6 +228,8 @@ Please use the token argument in the provider configuration")]
         /// The list of Consul servers in this network area
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkAreaMembersMemberResult> Members;
+        [Obsolete(@"The token argument has been deprecated and will be removed in a future release.
+Please use the token argument in the provider configuration")]
         public readonly string? Token;
         /// <summary>
         /// The UUID of the Network Area being queried.
@@ -249,7 +251,9 @@ Please use the token argument in the provider configuration")]
             Datacenter = datacenter;
             Id = id;
             Members = members;
+#pragma warning disable CS0618
             Token = token;
+#pragma warning restore CS0618
             Uuid = uuid;
         }
     }
