@@ -197,6 +197,8 @@ namespace Pulumi.Consul
         /// The ACL token to use when saving the prepared query. This overrides the token that the agent provides by default.
         /// </summary>
         [Output("token")]
+        [Obsolete(@"The token argument has been deprecated and will be removed in a future release.
+Please use the token argument in the provider configuration")]
         public Output<string?> Token { get; private set; } = null!;
 
 

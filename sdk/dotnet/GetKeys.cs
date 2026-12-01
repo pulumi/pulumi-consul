@@ -284,6 +284,8 @@ Please use the token argument in the provider configuration")]
         /// <summary>
         /// The ACL token to use. This overrides the token that the agent provides by default.
         /// </summary>
+        [Obsolete(@"The token argument has been deprecated and will be removed in a future release.
+Please use the token argument in the provider configuration")]
         public readonly string? Token;
         /// <summary>
         /// For each name given, the corresponding attribute has the value of the key.
@@ -314,7 +316,9 @@ Please use the token argument in the provider configuration")]
             Keys = keys;
             Namespace = @namespace;
             Partition = partition;
+#pragma warning disable CS0618
             Token = token;
+#pragma warning restore CS0618
             Var = var;
         }
     }

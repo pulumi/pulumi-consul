@@ -74,6 +74,8 @@ namespace Pulumi.Consul
         public Output<string?> Partition { get; private set; } = null!;
 
         [Output("token")]
+        [Obsolete(@"The token argument has been deprecated and will be removed in a future release.
+Please use the token argument in the provider configuration")]
         public Output<string?> Token { get; private set; } = null!;
 
 

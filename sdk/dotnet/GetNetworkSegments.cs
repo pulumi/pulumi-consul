@@ -177,6 +177,8 @@ Please use the token argument in the provider configuration")]
         /// The list of network segments.
         /// </summary>
         public readonly ImmutableArray<string> Segments;
+        [Obsolete(@"The token argument has been deprecated and will be removed in a future release.
+Please use the token argument in the provider configuration")]
         public readonly string? Token;
 
         [OutputConstructor]
@@ -192,7 +194,9 @@ Please use the token argument in the provider configuration")]
             Datacenter = datacenter;
             Id = id;
             Segments = segments;
+#pragma warning disable CS0618
             Token = token;
+#pragma warning restore CS0618
         }
     }
 }

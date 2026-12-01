@@ -162,6 +162,7 @@ namespace Pulumi.Consul
         /// too complex to be represented as a map of strings, it will be blank.
         /// `ConfigJson` should be used instead.
         /// </summary>
+        [Obsolete(@"The config attribute is deprecated, please use ConfigJson instead.")]
         public readonly ImmutableDictionary<string, string> Config;
         /// <summary>
         /// The configuration options of the ACL Auth Method.
@@ -228,7 +229,9 @@ namespace Pulumi.Consul
 
             string type)
         {
+#pragma warning disable CS0618
             Config = config;
+#pragma warning restore CS0618
             ConfigJson = configJson;
             Description = description;
             DisplayName = displayName;
