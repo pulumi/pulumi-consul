@@ -3734,7 +3734,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -3774,7 +3774,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var webInstance = new Instance("webInstance", InstanceArgs.builder()
-     *             .ami(web.subkeys().app/launch_ami())
+     *             .ami(web.subkeys().app_launch_ami())
      *             .build());
      * 
      *     }
@@ -3830,7 +3830,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -3870,7 +3870,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var webInstance = new Instance("webInstance", InstanceArgs.builder()
-     *             .ami(web.subkeys().app/launch_ami())
+     *             .ami(web.subkeys().app_launch_ami())
      *             .build());
      * 
      *     }
@@ -3926,7 +3926,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -3966,7 +3966,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var webInstance = new Instance("webInstance", InstanceArgs.builder()
-     *             .ami(web.subkeys().app/launch_ami())
+     *             .ami(web.subkeys().app_launch_ami())
      *             .build());
      * 
      *     }
@@ -4022,7 +4022,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -4062,7 +4062,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var webInstance = new Instance("webInstance", InstanceArgs.builder()
-     *             .ami(web.subkeys().app/launch_ami())
+     *             .ami(web.subkeys().app_launch_ami())
      *             .build());
      * 
      *     }
@@ -4118,7 +4118,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -4158,7 +4158,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var webInstance = new Instance("webInstance", InstanceArgs.builder()
-     *             .ami(web.subkeys().app/launch_ami())
+     *             .ami(web.subkeys().app_launch_ami())
      *             .build());
      * 
      *     }
@@ -4211,7 +4211,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -4264,7 +4264,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -4317,7 +4317,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -4370,7 +4370,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -4423,7 +4423,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -4476,7 +4476,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
@@ -4529,7 +4529,7 @@ public final class ConsulFunctions {
      * 
      *         // Start our instance with the dynamic ami value
      *         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-     *             .ami(app.var().ami())
+     *             .ami(app.var_().ami())
      *             .build());
      * 
      *     }
