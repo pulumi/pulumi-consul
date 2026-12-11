@@ -199,7 +199,7 @@ public class App {
 
         // Use our variable from Consul
         var appInstance = new Instance("appInstance", InstanceArgs.builder()
-            .ami(app.var().ami())
+            .ami(app.var_().ami())
             .build());
 
     }
