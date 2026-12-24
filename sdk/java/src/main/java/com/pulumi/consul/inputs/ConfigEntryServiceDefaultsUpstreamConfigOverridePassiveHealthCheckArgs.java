@@ -32,6 +32,36 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealth
     }
 
     /**
+     * Specifies the number of consecutive 5xx responses that trigger outlier detection.
+     * 
+     */
+    @Import(name="consecutive5xx")
+    private @Nullable Output<Integer> consecutive5xx;
+
+    /**
+     * @return Specifies the number of consecutive 5xx responses that trigger outlier detection.
+     * 
+     */
+    public Optional<Output<Integer>> consecutive5xx() {
+        return Optional.ofNullable(this.consecutive5xx);
+    }
+
+    /**
+     * Specifies the number of consecutive gateway failures that trigger outlier detection.
+     * 
+     */
+    @Import(name="consecutiveGatewayFailure")
+    private @Nullable Output<Integer> consecutiveGatewayFailure;
+
+    /**
+     * @return Specifies the number of consecutive gateway failures that trigger outlier detection.
+     * 
+     */
+    public Optional<Output<Integer>> consecutiveGatewayFailure() {
+        return Optional.ofNullable(this.consecutiveGatewayFailure);
+    }
+
+    /**
      * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
      * 
      */
@@ -44,6 +74,21 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealth
      */
     public Optional<Output<Integer>> enforcingConsecutive5xx() {
         return Optional.ofNullable(this.enforcingConsecutive5xx);
+    }
+
+    /**
+     * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+     * 
+     */
+    @Import(name="enforcingConsecutiveGatewayFailure")
+    private @Nullable Output<Integer> enforcingConsecutiveGatewayFailure;
+
+    /**
+     * @return Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+     * 
+     */
+    public Optional<Output<Integer>> enforcingConsecutiveGatewayFailure() {
+        return Optional.ofNullable(this.enforcingConsecutiveGatewayFailure);
     }
 
     /**
@@ -95,7 +140,10 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealth
 
     private ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckArgs(ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckArgs $) {
         this.baseEjectionTime = $.baseEjectionTime;
+        this.consecutive5xx = $.consecutive5xx;
+        this.consecutiveGatewayFailure = $.consecutiveGatewayFailure;
         this.enforcingConsecutive5xx = $.enforcingConsecutive5xx;
+        this.enforcingConsecutiveGatewayFailure = $.enforcingConsecutiveGatewayFailure;
         this.interval = $.interval;
         this.maxEjectionPercent = $.maxEjectionPercent;
         this.maxFailures = $.maxFailures;
@@ -141,6 +189,48 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealth
         }
 
         /**
+         * @param consecutive5xx Specifies the number of consecutive 5xx responses that trigger outlier detection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consecutive5xx(@Nullable Output<Integer> consecutive5xx) {
+            $.consecutive5xx = consecutive5xx;
+            return this;
+        }
+
+        /**
+         * @param consecutive5xx Specifies the number of consecutive 5xx responses that trigger outlier detection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consecutive5xx(Integer consecutive5xx) {
+            return consecutive5xx(Output.of(consecutive5xx));
+        }
+
+        /**
+         * @param consecutiveGatewayFailure Specifies the number of consecutive gateway failures that trigger outlier detection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consecutiveGatewayFailure(@Nullable Output<Integer> consecutiveGatewayFailure) {
+            $.consecutiveGatewayFailure = consecutiveGatewayFailure;
+            return this;
+        }
+
+        /**
+         * @param consecutiveGatewayFailure Specifies the number of consecutive gateway failures that trigger outlier detection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consecutiveGatewayFailure(Integer consecutiveGatewayFailure) {
+            return consecutiveGatewayFailure(Output.of(consecutiveGatewayFailure));
+        }
+
+        /**
          * @param enforcingConsecutive5xx Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
          * 
          * @return builder
@@ -159,6 +249,27 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealth
          */
         public Builder enforcingConsecutive5xx(Integer enforcingConsecutive5xx) {
             return enforcingConsecutive5xx(Output.of(enforcingConsecutive5xx));
+        }
+
+        /**
+         * @param enforcingConsecutiveGatewayFailure Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enforcingConsecutiveGatewayFailure(@Nullable Output<Integer> enforcingConsecutiveGatewayFailure) {
+            $.enforcingConsecutiveGatewayFailure = enforcingConsecutiveGatewayFailure;
+            return this;
+        }
+
+        /**
+         * @param enforcingConsecutiveGatewayFailure Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enforcingConsecutiveGatewayFailure(Integer enforcingConsecutiveGatewayFailure) {
+            return enforcingConsecutiveGatewayFailure(Output.of(enforcingConsecutiveGatewayFailure));
         }
 
         /**

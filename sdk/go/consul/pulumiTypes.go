@@ -2414,8 +2414,14 @@ func (o ConfigEntryServiceDefaultsUpstreamConfigDefaultMeshGatewayArrayOutput) I
 type ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck struct {
 	// Specifies the minimum amount of time that an ejected host must remain outside the cluster before rejoining.
 	BaseEjectionTime *string `pulumi:"baseEjectionTime"`
+	// Specifies the number of consecutive 5xx responses that trigger outlier detection.
+	Consecutive5xx *int `pulumi:"consecutive5xx"`
+	// Specifies the number of consecutive gateway failures that trigger outlier detection.
+	ConsecutiveGatewayFailure *int `pulumi:"consecutiveGatewayFailure"`
 	// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
 	EnforcingConsecutive5xx *int `pulumi:"enforcingConsecutive5xx"`
+	// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+	EnforcingConsecutiveGatewayFailure *int `pulumi:"enforcingConsecutiveGatewayFailure"`
 	// Specifies the time between checks.
 	Interval *string `pulumi:"interval"`
 	// Specifies the maximum percentage of an upstream cluster that Consul ejects when the proxy reports an outlier.
@@ -2438,8 +2444,14 @@ type ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheckInput inte
 type ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheckArgs struct {
 	// Specifies the minimum amount of time that an ejected host must remain outside the cluster before rejoining.
 	BaseEjectionTime pulumi.StringPtrInput `pulumi:"baseEjectionTime"`
+	// Specifies the number of consecutive 5xx responses that trigger outlier detection.
+	Consecutive5xx pulumi.IntPtrInput `pulumi:"consecutive5xx"`
+	// Specifies the number of consecutive gateway failures that trigger outlier detection.
+	ConsecutiveGatewayFailure pulumi.IntPtrInput `pulumi:"consecutiveGatewayFailure"`
 	// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
 	EnforcingConsecutive5xx pulumi.IntPtrInput `pulumi:"enforcingConsecutive5xx"`
+	// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+	EnforcingConsecutiveGatewayFailure pulumi.IntPtrInput `pulumi:"enforcingConsecutiveGatewayFailure"`
 	// Specifies the time between checks.
 	Interval pulumi.StringPtrInput `pulumi:"interval"`
 	// Specifies the maximum percentage of an upstream cluster that Consul ejects when the proxy reports an outlier.
@@ -2506,10 +2518,31 @@ func (o ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheckOutput)
 	}).(pulumi.StringPtrOutput)
 }
 
+// Specifies the number of consecutive 5xx responses that trigger outlier detection.
+func (o ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheckOutput) Consecutive5xx() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck) *int {
+		return v.Consecutive5xx
+	}).(pulumi.IntPtrOutput)
+}
+
+// Specifies the number of consecutive gateway failures that trigger outlier detection.
+func (o ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheckOutput) ConsecutiveGatewayFailure() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck) *int {
+		return v.ConsecutiveGatewayFailure
+	}).(pulumi.IntPtrOutput)
+}
+
 // Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
 func (o ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheckOutput) EnforcingConsecutive5xx() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck) *int {
 		return v.EnforcingConsecutive5xx
+	}).(pulumi.IntPtrOutput)
+}
+
+// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+func (o ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheckOutput) EnforcingConsecutiveGatewayFailure() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck) *int {
+		return v.EnforcingConsecutiveGatewayFailure
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -2949,8 +2982,14 @@ func (o ConfigEntryServiceDefaultsUpstreamConfigOverrideMeshGatewayArrayOutput) 
 type ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheck struct {
 	// Specifies the minimum amount of time that an ejected host must remain outside the cluster before rejoining.
 	BaseEjectionTime *string `pulumi:"baseEjectionTime"`
+	// Specifies the number of consecutive 5xx responses that trigger outlier detection.
+	Consecutive5xx *int `pulumi:"consecutive5xx"`
+	// Specifies the number of consecutive gateway failures that trigger outlier detection.
+	ConsecutiveGatewayFailure *int `pulumi:"consecutiveGatewayFailure"`
 	// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
 	EnforcingConsecutive5xx *int `pulumi:"enforcingConsecutive5xx"`
+	// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+	EnforcingConsecutiveGatewayFailure *int `pulumi:"enforcingConsecutiveGatewayFailure"`
 	// Specifies the time between checks.
 	Interval *string `pulumi:"interval"`
 	// Specifies the maximum percentage of an upstream cluster that Consul ejects when the proxy reports an outlier.
@@ -2973,8 +3012,14 @@ type ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckInput int
 type ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckArgs struct {
 	// Specifies the minimum amount of time that an ejected host must remain outside the cluster before rejoining.
 	BaseEjectionTime pulumi.StringPtrInput `pulumi:"baseEjectionTime"`
+	// Specifies the number of consecutive 5xx responses that trigger outlier detection.
+	Consecutive5xx pulumi.IntPtrInput `pulumi:"consecutive5xx"`
+	// Specifies the number of consecutive gateway failures that trigger outlier detection.
+	ConsecutiveGatewayFailure pulumi.IntPtrInput `pulumi:"consecutiveGatewayFailure"`
 	// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
 	EnforcingConsecutive5xx pulumi.IntPtrInput `pulumi:"enforcingConsecutive5xx"`
+	// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+	EnforcingConsecutiveGatewayFailure pulumi.IntPtrInput `pulumi:"enforcingConsecutiveGatewayFailure"`
 	// Specifies the time between checks.
 	Interval pulumi.StringPtrInput `pulumi:"interval"`
 	// Specifies the maximum percentage of an upstream cluster that Consul ejects when the proxy reports an outlier.
@@ -3041,10 +3086,31 @@ func (o ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckOutput
 	}).(pulumi.StringPtrOutput)
 }
 
+// Specifies the number of consecutive 5xx responses that trigger outlier detection.
+func (o ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckOutput) Consecutive5xx() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheck) *int {
+		return v.Consecutive5xx
+	}).(pulumi.IntPtrOutput)
+}
+
+// Specifies the number of consecutive gateway failures that trigger outlier detection.
+func (o ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckOutput) ConsecutiveGatewayFailure() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheck) *int {
+		return v.ConsecutiveGatewayFailure
+	}).(pulumi.IntPtrOutput)
+}
+
 // Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
 func (o ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckOutput) EnforcingConsecutive5xx() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheck) *int {
 		return v.EnforcingConsecutive5xx
+	}).(pulumi.IntPtrOutput)
+}
+
+// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+func (o ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheckOutput) EnforcingConsecutiveGatewayFailure() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheck) *int {
+		return v.EnforcingConsecutiveGatewayFailure
 	}).(pulumi.IntPtrOutput)
 }
 
