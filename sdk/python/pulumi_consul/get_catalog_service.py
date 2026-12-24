@@ -180,11 +180,11 @@ def get_catalog_service(datacenter: Optional[_builtins.str] = None,
         query_options=pulumi.get(__ret__, 'query_options'),
         services=pulumi.get(__ret__, 'services'),
         tag=pulumi.get(__ret__, 'tag'))
-def get_catalog_service_output(datacenter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_catalog_service_output(datacenter: pulumi.Input[Optional[_builtins.str]] = None,
+                               filter: pulumi.Input[Optional[_builtins.str]] = None,
                                name: pulumi.Input[Optional[_builtins.str]] = None,
-                               query_options: pulumi.Input[Optional[Optional[Sequence[Union['GetCatalogServiceQueryOptionArgs', 'GetCatalogServiceQueryOptionArgsDict', 'outputs.GetCatalogServiceQueryOptionResult']]]]] = None,
-                               tag: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               query_options: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCatalogServiceQueryOptionArgs', 'GetCatalogServiceQueryOptionArgsDict', 'outputs.GetCatalogServiceQueryOptionResult']]]]] = None,
+                               tag: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCatalogServiceResult]:
     """
     `Service` provides details about a specific Consul service in a

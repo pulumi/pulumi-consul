@@ -80,7 +80,7 @@ import (
 //			}
 //			// Start our instance with the dynamic ami value
 //			_, err = aws.NewInstance(ctx, "web", &aws.InstanceArgs{
-//				Ami: web.Subkeys.App / launch_ami,
+//				Ami: web.Subkeys.App_launch_ami,
 //			})
 //			if err != nil {
 //				return err

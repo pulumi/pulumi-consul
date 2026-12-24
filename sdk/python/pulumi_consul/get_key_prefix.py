@@ -212,12 +212,12 @@ def get_key_prefix(datacenter: Optional[_builtins.str] = None,
         subkeys=pulumi.get(__ret__, 'subkeys'),
         token=pulumi.get(__ret__, 'token'),
         var=pulumi.get(__ret__, 'var'))
-def get_key_prefix_output(datacenter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          partition: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_key_prefix_output(datacenter: pulumi.Input[Optional[_builtins.str]] = None,
+                          namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                          partition: pulumi.Input[Optional[_builtins.str]] = None,
                           path_prefix: pulumi.Input[Optional[_builtins.str]] = None,
-                          subkey_collection: pulumi.Input[Optional[Optional[Sequence[Union['GetKeyPrefixSubkeyCollectionArgs', 'GetKeyPrefixSubkeyCollectionArgsDict', 'outputs.GetKeyPrefixSubkeyCollectionResult']]]]] = None,
-                          token: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          subkey_collection: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetKeyPrefixSubkeyCollectionArgs', 'GetKeyPrefixSubkeyCollectionArgsDict', 'outputs.GetKeyPrefixSubkeyCollectionResult']]]]] = None,
+                          token: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKeyPrefixResult]:
     """
     Allows Terraform to read values from a "namespace" of Consul keys that

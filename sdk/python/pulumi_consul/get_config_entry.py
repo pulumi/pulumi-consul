@@ -139,8 +139,8 @@ def get_config_entry(kind: Optional[_builtins.str] = None,
         partition=pulumi.get(__ret__, 'partition'))
 def get_config_entry_output(kind: pulumi.Input[Optional[_builtins.str]] = None,
                             name: pulumi.Input[Optional[_builtins.str]] = None,
-                            namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            partition: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                            partition: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConfigEntryResult]:
     """
     Use this data source to access information about an existing resource.

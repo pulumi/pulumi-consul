@@ -190,12 +190,12 @@ def get_config_entry_v2_exported_services(kind: Optional[_builtins.str] = None,
         services=pulumi.get(__ret__, 'services'))
 def get_config_entry_v2_exported_services_output(kind: pulumi.Input[Optional[_builtins.str]] = None,
                                                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 partition: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 partition_consumers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                 peer_consumers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                 sameness_group_consumers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                 services: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 partition: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 partition_consumers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                 peer_consumers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                 sameness_group_consumers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                 services: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConfigEntryV2ExportedServicesResult]:
     """
     Use this data source to access information about an existing resource.
