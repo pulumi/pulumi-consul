@@ -18,9 +18,21 @@ namespace Pulumi.Consul.Outputs
         /// </summary>
         public readonly string? BaseEjectionTime;
         /// <summary>
+        /// Specifies the number of consecutive 5xx responses that trigger outlier detection.
+        /// </summary>
+        public readonly int? Consecutive5xx;
+        /// <summary>
+        /// Specifies the number of consecutive gateway failures that trigger outlier detection.
+        /// </summary>
+        public readonly int? ConsecutiveGatewayFailure;
+        /// <summary>
         /// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
         /// </summary>
         public readonly int? EnforcingConsecutive5xx;
+        /// <summary>
+        /// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+        /// </summary>
+        public readonly int? EnforcingConsecutiveGatewayFailure;
         /// <summary>
         /// Specifies the time between checks.
         /// </summary>
@@ -38,7 +50,13 @@ namespace Pulumi.Consul.Outputs
         private ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck(
             string? baseEjectionTime,
 
+            int? consecutive5xx,
+
+            int? consecutiveGatewayFailure,
+
             int? enforcingConsecutive5xx,
+
+            int? enforcingConsecutiveGatewayFailure,
 
             string? interval,
 
@@ -47,7 +65,10 @@ namespace Pulumi.Consul.Outputs
             int? maxFailures)
         {
             BaseEjectionTime = baseEjectionTime;
+            Consecutive5xx = consecutive5xx;
+            ConsecutiveGatewayFailure = consecutiveGatewayFailure;
             EnforcingConsecutive5xx = enforcingConsecutive5xx;
+            EnforcingConsecutiveGatewayFailure = enforcingConsecutiveGatewayFailure;
             Interval = interval;
             MaxEjectionPercent = maxEjectionPercent;
             MaxFailures = maxFailures;

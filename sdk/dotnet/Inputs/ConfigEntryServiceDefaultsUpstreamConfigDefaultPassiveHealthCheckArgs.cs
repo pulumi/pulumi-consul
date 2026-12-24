@@ -19,10 +19,28 @@ namespace Pulumi.Consul.Inputs
         public Input<string>? BaseEjectionTime { get; set; }
 
         /// <summary>
+        /// Specifies the number of consecutive 5xx responses that trigger outlier detection.
+        /// </summary>
+        [Input("consecutive5xx")]
+        public Input<int>? Consecutive5xx { get; set; }
+
+        /// <summary>
+        /// Specifies the number of consecutive gateway failures that trigger outlier detection.
+        /// </summary>
+        [Input("consecutiveGatewayFailure")]
+        public Input<int>? ConsecutiveGatewayFailure { get; set; }
+
+        /// <summary>
         /// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
         /// </summary>
         [Input("enforcingConsecutive5xx")]
         public Input<int>? EnforcingConsecutive5xx { get; set; }
+
+        /// <summary>
+        /// Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+        /// </summary>
+        [Input("enforcingConsecutiveGatewayFailure")]
+        public Input<int>? EnforcingConsecutiveGatewayFailure { get; set; }
 
         /// <summary>
         /// Specifies the time between checks.

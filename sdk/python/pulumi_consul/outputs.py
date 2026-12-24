@@ -1015,8 +1015,12 @@ class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck(dict):
         suggest = None
         if key == "baseEjectionTime":
             suggest = "base_ejection_time"
+        elif key == "consecutiveGatewayFailure":
+            suggest = "consecutive_gateway_failure"
         elif key == "enforcingConsecutive5xx":
             suggest = "enforcing_consecutive5xx"
+        elif key == "enforcingConsecutiveGatewayFailure":
+            suggest = "enforcing_consecutive_gateway_failure"
         elif key == "maxEjectionPercent":
             suggest = "max_ejection_percent"
         elif key == "maxFailures":
@@ -1035,21 +1039,33 @@ class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck(dict):
 
     def __init__(__self__, *,
                  base_ejection_time: Optional[_builtins.str] = None,
+                 consecutive5xx: Optional[_builtins.int] = None,
+                 consecutive_gateway_failure: Optional[_builtins.int] = None,
                  enforcing_consecutive5xx: Optional[_builtins.int] = None,
+                 enforcing_consecutive_gateway_failure: Optional[_builtins.int] = None,
                  interval: Optional[_builtins.str] = None,
                  max_ejection_percent: Optional[_builtins.int] = None,
                  max_failures: Optional[_builtins.int] = None):
         """
         :param _builtins.str base_ejection_time: Specifies the minimum amount of time that an ejected host must remain outside the cluster before rejoining.
+        :param _builtins.int consecutive5xx: Specifies the number of consecutive 5xx responses that trigger outlier detection.
+        :param _builtins.int consecutive_gateway_failure: Specifies the number of consecutive gateway failures that trigger outlier detection.
         :param _builtins.int enforcing_consecutive5xx: Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
+        :param _builtins.int enforcing_consecutive_gateway_failure: Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
         :param _builtins.str interval: Specifies the time between checks.
         :param _builtins.int max_ejection_percent: Specifies the maximum percentage of an upstream cluster that Consul ejects when the proxy reports an outlier.
         :param _builtins.int max_failures: Specifies the number of consecutive failures allowed per check interval. If exceeded, Consul removes the host from the load balancer.
         """
         if base_ejection_time is not None:
             pulumi.set(__self__, "base_ejection_time", base_ejection_time)
+        if consecutive5xx is not None:
+            pulumi.set(__self__, "consecutive5xx", consecutive5xx)
+        if consecutive_gateway_failure is not None:
+            pulumi.set(__self__, "consecutive_gateway_failure", consecutive_gateway_failure)
         if enforcing_consecutive5xx is not None:
             pulumi.set(__self__, "enforcing_consecutive5xx", enforcing_consecutive5xx)
+        if enforcing_consecutive_gateway_failure is not None:
+            pulumi.set(__self__, "enforcing_consecutive_gateway_failure", enforcing_consecutive_gateway_failure)
         if interval is not None:
             pulumi.set(__self__, "interval", interval)
         if max_ejection_percent is not None:
@@ -1066,12 +1082,36 @@ class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck(dict):
         return pulumi.get(self, "base_ejection_time")
 
     @_builtins.property
+    @pulumi.getter
+    def consecutive5xx(self) -> Optional[_builtins.int]:
+        """
+        Specifies the number of consecutive 5xx responses that trigger outlier detection.
+        """
+        return pulumi.get(self, "consecutive5xx")
+
+    @_builtins.property
+    @pulumi.getter(name="consecutiveGatewayFailure")
+    def consecutive_gateway_failure(self) -> Optional[_builtins.int]:
+        """
+        Specifies the number of consecutive gateway failures that trigger outlier detection.
+        """
+        return pulumi.get(self, "consecutive_gateway_failure")
+
+    @_builtins.property
     @pulumi.getter(name="enforcingConsecutive5xx")
     def enforcing_consecutive5xx(self) -> Optional[_builtins.int]:
         """
         Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
         """
         return pulumi.get(self, "enforcing_consecutive5xx")
+
+    @_builtins.property
+    @pulumi.getter(name="enforcingConsecutiveGatewayFailure")
+    def enforcing_consecutive_gateway_failure(self) -> Optional[_builtins.int]:
+        """
+        Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+        """
+        return pulumi.get(self, "enforcing_consecutive_gateway_failure")
 
     @_builtins.property
     @pulumi.getter
@@ -1338,8 +1378,12 @@ class ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheck(dict):
         suggest = None
         if key == "baseEjectionTime":
             suggest = "base_ejection_time"
+        elif key == "consecutiveGatewayFailure":
+            suggest = "consecutive_gateway_failure"
         elif key == "enforcingConsecutive5xx":
             suggest = "enforcing_consecutive5xx"
+        elif key == "enforcingConsecutiveGatewayFailure":
+            suggest = "enforcing_consecutive_gateway_failure"
         elif key == "maxEjectionPercent":
             suggest = "max_ejection_percent"
         elif key == "maxFailures":
@@ -1358,21 +1402,33 @@ class ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheck(dict):
 
     def __init__(__self__, *,
                  base_ejection_time: Optional[_builtins.str] = None,
+                 consecutive5xx: Optional[_builtins.int] = None,
+                 consecutive_gateway_failure: Optional[_builtins.int] = None,
                  enforcing_consecutive5xx: Optional[_builtins.int] = None,
+                 enforcing_consecutive_gateway_failure: Optional[_builtins.int] = None,
                  interval: Optional[_builtins.str] = None,
                  max_ejection_percent: Optional[_builtins.int] = None,
                  max_failures: Optional[_builtins.int] = None):
         """
         :param _builtins.str base_ejection_time: Specifies the minimum amount of time that an ejected host must remain outside the cluster before rejoining.
+        :param _builtins.int consecutive5xx: Specifies the number of consecutive 5xx responses that trigger outlier detection.
+        :param _builtins.int consecutive_gateway_failure: Specifies the number of consecutive gateway failures that trigger outlier detection.
         :param _builtins.int enforcing_consecutive5xx: Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
+        :param _builtins.int enforcing_consecutive_gateway_failure: Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
         :param _builtins.str interval: Specifies the time between checks.
         :param _builtins.int max_ejection_percent: Specifies the maximum percentage of an upstream cluster that Consul ejects when the proxy reports an outlier.
         :param _builtins.int max_failures: Specifies the number of consecutive failures allowed per check interval. If exceeded, Consul removes the host from the load balancer.
         """
         if base_ejection_time is not None:
             pulumi.set(__self__, "base_ejection_time", base_ejection_time)
+        if consecutive5xx is not None:
+            pulumi.set(__self__, "consecutive5xx", consecutive5xx)
+        if consecutive_gateway_failure is not None:
+            pulumi.set(__self__, "consecutive_gateway_failure", consecutive_gateway_failure)
         if enforcing_consecutive5xx is not None:
             pulumi.set(__self__, "enforcing_consecutive5xx", enforcing_consecutive5xx)
+        if enforcing_consecutive_gateway_failure is not None:
+            pulumi.set(__self__, "enforcing_consecutive_gateway_failure", enforcing_consecutive_gateway_failure)
         if interval is not None:
             pulumi.set(__self__, "interval", interval)
         if max_ejection_percent is not None:
@@ -1389,12 +1445,36 @@ class ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCheck(dict):
         return pulumi.get(self, "base_ejection_time")
 
     @_builtins.property
+    @pulumi.getter
+    def consecutive5xx(self) -> Optional[_builtins.int]:
+        """
+        Specifies the number of consecutive 5xx responses that trigger outlier detection.
+        """
+        return pulumi.get(self, "consecutive5xx")
+
+    @_builtins.property
+    @pulumi.getter(name="consecutiveGatewayFailure")
+    def consecutive_gateway_failure(self) -> Optional[_builtins.int]:
+        """
+        Specifies the number of consecutive gateway failures that trigger outlier detection.
+        """
+        return pulumi.get(self, "consecutive_gateway_failure")
+
+    @_builtins.property
     @pulumi.getter(name="enforcingConsecutive5xx")
     def enforcing_consecutive5xx(self) -> Optional[_builtins.int]:
         """
         Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
         """
         return pulumi.get(self, "enforcing_consecutive5xx")
+
+    @_builtins.property
+    @pulumi.getter(name="enforcingConsecutiveGatewayFailure")
+    def enforcing_consecutive_gateway_failure(self) -> Optional[_builtins.int]:
+        """
+        Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+        """
+        return pulumi.get(self, "enforcing_consecutive_gateway_failure")
 
     @_builtins.property
     @pulumi.getter

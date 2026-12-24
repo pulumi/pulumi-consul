@@ -655,9 +655,21 @@
                     "type": "string",
                     "description": "Specifies the minimum amount of time that an ejected host must remain outside the cluster before rejoining.\n"
                 },
+                "consecutive5xx": {
+                    "type": "integer",
+                    "description": "Specifies the number of consecutive 5xx responses that trigger outlier detection.\n"
+                },
+                "consecutiveGatewayFailure": {
+                    "type": "integer",
+                    "description": "Specifies the number of consecutive gateway failures that trigger outlier detection.\n"
+                },
                 "enforcingConsecutive5xx": {
                     "type": "integer",
                     "description": "Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.\n"
+                },
+                "enforcingConsecutiveGatewayFailure": {
+                    "type": "integer",
+                    "description": "Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.\n"
                 },
                 "interval": {
                     "type": "string",
@@ -761,9 +773,21 @@
                     "type": "string",
                     "description": "Specifies the minimum amount of time that an ejected host must remain outside the cluster before rejoining.\n"
                 },
+                "consecutive5xx": {
+                    "type": "integer",
+                    "description": "Specifies the number of consecutive 5xx responses that trigger outlier detection.\n"
+                },
+                "consecutiveGatewayFailure": {
+                    "type": "integer",
+                    "description": "Specifies the number of consecutive gateway failures that trigger outlier detection.\n"
+                },
                 "enforcingConsecutive5xx": {
                     "type": "integer",
                     "description": "Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.\n"
+                },
+                "enforcingConsecutiveGatewayFailure": {
+                    "type": "integer",
+                    "description": "Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.\n"
                 },
                 "interval": {
                     "type": "string",

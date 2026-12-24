@@ -18,10 +18,25 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthC
      */
     private @Nullable String baseEjectionTime;
     /**
+     * @return Specifies the number of consecutive 5xx responses that trigger outlier detection.
+     * 
+     */
+    private @Nullable Integer consecutive5xx;
+    /**
+     * @return Specifies the number of consecutive gateway failures that trigger outlier detection.
+     * 
+     */
+    private @Nullable Integer consecutiveGatewayFailure;
+    /**
      * @return Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
      * 
      */
     private @Nullable Integer enforcingConsecutive5xx;
+    /**
+     * @return Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+     * 
+     */
+    private @Nullable Integer enforcingConsecutiveGatewayFailure;
     /**
      * @return Specifies the time between checks.
      * 
@@ -47,11 +62,32 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthC
         return Optional.ofNullable(this.baseEjectionTime);
     }
     /**
+     * @return Specifies the number of consecutive 5xx responses that trigger outlier detection.
+     * 
+     */
+    public Optional<Integer> consecutive5xx() {
+        return Optional.ofNullable(this.consecutive5xx);
+    }
+    /**
+     * @return Specifies the number of consecutive gateway failures that trigger outlier detection.
+     * 
+     */
+    public Optional<Integer> consecutiveGatewayFailure() {
+        return Optional.ofNullable(this.consecutiveGatewayFailure);
+    }
+    /**
      * @return Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
      * 
      */
     public Optional<Integer> enforcingConsecutive5xx() {
         return Optional.ofNullable(this.enforcingConsecutive5xx);
+    }
+    /**
+     * @return Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+     * 
+     */
+    public Optional<Integer> enforcingConsecutiveGatewayFailure() {
+        return Optional.ofNullable(this.enforcingConsecutiveGatewayFailure);
     }
     /**
      * @return Specifies the time between checks.
@@ -85,7 +121,10 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthC
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String baseEjectionTime;
+        private @Nullable Integer consecutive5xx;
+        private @Nullable Integer consecutiveGatewayFailure;
         private @Nullable Integer enforcingConsecutive5xx;
+        private @Nullable Integer enforcingConsecutiveGatewayFailure;
         private @Nullable String interval;
         private @Nullable Integer maxEjectionPercent;
         private @Nullable Integer maxFailures;
@@ -93,7 +132,10 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthC
         public Builder(ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.baseEjectionTime = defaults.baseEjectionTime;
+    	      this.consecutive5xx = defaults.consecutive5xx;
+    	      this.consecutiveGatewayFailure = defaults.consecutiveGatewayFailure;
     	      this.enforcingConsecutive5xx = defaults.enforcingConsecutive5xx;
+    	      this.enforcingConsecutiveGatewayFailure = defaults.enforcingConsecutiveGatewayFailure;
     	      this.interval = defaults.interval;
     	      this.maxEjectionPercent = defaults.maxEjectionPercent;
     	      this.maxFailures = defaults.maxFailures;
@@ -106,9 +148,27 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthC
             return this;
         }
         @CustomType.Setter
+        public Builder consecutive5xx(@Nullable Integer consecutive5xx) {
+
+            this.consecutive5xx = consecutive5xx;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder consecutiveGatewayFailure(@Nullable Integer consecutiveGatewayFailure) {
+
+            this.consecutiveGatewayFailure = consecutiveGatewayFailure;
+            return this;
+        }
+        @CustomType.Setter
         public Builder enforcingConsecutive5xx(@Nullable Integer enforcingConsecutive5xx) {
 
             this.enforcingConsecutive5xx = enforcingConsecutive5xx;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder enforcingConsecutiveGatewayFailure(@Nullable Integer enforcingConsecutiveGatewayFailure) {
+
+            this.enforcingConsecutiveGatewayFailure = enforcingConsecutiveGatewayFailure;
             return this;
         }
         @CustomType.Setter
@@ -132,7 +192,10 @@ public final class ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthC
         public ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck build() {
             final var _resultValue = new ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthCheck();
             _resultValue.baseEjectionTime = baseEjectionTime;
+            _resultValue.consecutive5xx = consecutive5xx;
+            _resultValue.consecutiveGatewayFailure = consecutiveGatewayFailure;
             _resultValue.enforcingConsecutive5xx = enforcingConsecutive5xx;
+            _resultValue.enforcingConsecutiveGatewayFailure = enforcingConsecutiveGatewayFailure;
             _resultValue.interval = interval;
             _resultValue.maxEjectionPercent = maxEjectionPercent;
             _resultValue.maxFailures = maxFailures;

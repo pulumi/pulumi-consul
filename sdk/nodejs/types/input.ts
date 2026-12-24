@@ -230,9 +230,21 @@ export interface ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthChe
      */
     baseEjectionTime?: pulumi.Input<string | undefined>;
     /**
+     * Specifies the number of consecutive 5xx responses that trigger outlier detection.
+     */
+    consecutive5xx?: pulumi.Input<number | undefined>;
+    /**
+     * Specifies the number of consecutive gateway failures that trigger outlier detection.
+     */
+    consecutiveGatewayFailure?: pulumi.Input<number | undefined>;
+    /**
      * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
      */
     enforcingConsecutive5xx?: pulumi.Input<number | undefined>;
+    /**
+     * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+     */
+    enforcingConsecutiveGatewayFailure?: pulumi.Input<number | undefined>;
     /**
      * Specifies the time between checks.
      */
@@ -313,9 +325,21 @@ export interface ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCh
      */
     baseEjectionTime?: pulumi.Input<string | undefined>;
     /**
+     * Specifies the number of consecutive 5xx responses that trigger outlier detection.
+     */
+    consecutive5xx?: pulumi.Input<number | undefined>;
+    /**
+     * Specifies the number of consecutive gateway failures that trigger outlier detection.
+     */
+    consecutiveGatewayFailure?: pulumi.Input<number | undefined>;
+    /**
      * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
      */
     enforcingConsecutive5xx?: pulumi.Input<number | undefined>;
+    /**
+     * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+     */
+    enforcingConsecutiveGatewayFailure?: pulumi.Input<number | undefined>;
     /**
      * Specifies the time between checks.
      */

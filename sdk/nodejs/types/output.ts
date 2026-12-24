@@ -230,9 +230,21 @@ export interface ConfigEntryServiceDefaultsUpstreamConfigDefaultPassiveHealthChe
      */
     baseEjectionTime?: string;
     /**
+     * Specifies the number of consecutive 5xx responses that trigger outlier detection.
+     */
+    consecutive5xx?: number;
+    /**
+     * Specifies the number of consecutive gateway failures that trigger outlier detection.
+     */
+    consecutiveGatewayFailure?: number;
+    /**
      * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
      */
     enforcingConsecutive5xx?: number;
+    /**
+     * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+     */
+    enforcingConsecutiveGatewayFailure?: number;
     /**
      * Specifies the time between checks.
      */
@@ -313,9 +325,21 @@ export interface ConfigEntryServiceDefaultsUpstreamConfigOverridePassiveHealthCh
      */
     baseEjectionTime?: string;
     /**
+     * Specifies the number of consecutive 5xx responses that trigger outlier detection.
+     */
+    consecutive5xx?: number;
+    /**
+     * Specifies the number of consecutive gateway failures that trigger outlier detection.
+     */
+    consecutiveGatewayFailure?: number;
+    /**
      * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects an outlier status.
      */
     enforcingConsecutive5xx?: number;
+    /**
+     * Specifies a percentage that indicates how many times out of 100 that Consul ejects the host when it detects consecutive gateway failures.
+     */
+    enforcingConsecutiveGatewayFailure?: number;
     /**
      * Specifies the time between checks.
      */
