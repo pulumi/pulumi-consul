@@ -5541,38 +5541,38 @@ class ServiceCheckHeaderArgs:
 
 
 class GetCatalogNodesQueryOptionArgsDict(TypedDict):
-    allow_stale: NotRequired[_builtins.bool]
+    allow_stale: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true`, the default, allow responses from
     Consul servers that are followers.
     """
-    datacenter: NotRequired[_builtins.str]
+    datacenter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Consul datacenter to query.  Defaults to the
     same value found in `query_options` parameter specified below, or if that is
     empty, the `datacenter` value found in the Consul agent that this provider is
     configured to talk to then the datacenter in the provider setup.
     """
-    near: NotRequired[_builtins.str]
-    node_meta: NotRequired[Mapping[str, _builtins.str]]
-    partition: NotRequired[_builtins.str]
-    require_consistent: NotRequired[_builtins.bool]
+    near: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_meta: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    partition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    require_consistent: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true` force the client to perform a
     read on at least quorum servers and verify the result is the same.  Defaults
     to `false`.
     """
-    token: NotRequired[_builtins.str]
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the Consul ACL token to use when performing the
     request.  This defaults to the same API token configured by the `consul`
     provider but may be overridden if necessary.
     """
-    wait_index: NotRequired[_builtins.int]
+    wait_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Index number used to enable blocking queries.
     """
-    wait_time: NotRequired[_builtins.str]
+    wait_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Max time the client should wait for a blocking query
     to return.
@@ -5581,30 +5581,30 @@ class GetCatalogNodesQueryOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetCatalogNodesQueryOptionArgs:
     def __init__(__self__, *,
-                 allow_stale: Optional[_builtins.bool] = None,
-                 datacenter: Optional[_builtins.str] = None,
-                 near: Optional[_builtins.str] = None,
-                 node_meta: Optional[Mapping[str, _builtins.str]] = None,
-                 partition: Optional[_builtins.str] = None,
-                 require_consistent: Optional[_builtins.bool] = None,
-                 token: Optional[_builtins.str] = None,
-                 wait_index: Optional[_builtins.int] = None,
-                 wait_time: Optional[_builtins.str] = None):
+                 allow_stale: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datacenter: pulumi.Input[Optional[_builtins.str]] = None,
+                 near: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_meta: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 partition: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_consistent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_stale: When `true`, the default, allow responses from
+        :param pulumi.Input[_builtins.bool] allow_stale: When `true`, the default, allow responses from
                Consul servers that are followers.
-        :param _builtins.str datacenter: The Consul datacenter to query.  Defaults to the
+        :param pulumi.Input[_builtins.str] datacenter: The Consul datacenter to query.  Defaults to the
                same value found in `query_options` parameter specified below, or if that is
                empty, the `datacenter` value found in the Consul agent that this provider is
                configured to talk to then the datacenter in the provider setup.
-        :param _builtins.bool require_consistent: When `true` force the client to perform a
+        :param pulumi.Input[_builtins.bool] require_consistent: When `true` force the client to perform a
                read on at least quorum servers and verify the result is the same.  Defaults
                to `false`.
-        :param _builtins.str token: Specify the Consul ACL token to use when performing the
+        :param pulumi.Input[_builtins.str] token: Specify the Consul ACL token to use when performing the
                request.  This defaults to the same API token configured by the `consul`
                provider but may be overridden if necessary.
-        :param _builtins.int wait_index: Index number used to enable blocking queries.
-        :param _builtins.str wait_time: Max time the client should wait for a blocking query
+        :param pulumi.Input[_builtins.int] wait_index: Index number used to enable blocking queries.
+        :param pulumi.Input[_builtins.str] wait_time: Max time the client should wait for a blocking query
                to return.
         """
         if allow_stale is not None:
@@ -5628,7 +5628,7 @@ class GetCatalogNodesQueryOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowStale")
-    def allow_stale(self) -> Optional[_builtins.bool]:
+    def allow_stale(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true`, the default, allow responses from
         Consul servers that are followers.
@@ -5636,12 +5636,12 @@ class GetCatalogNodesQueryOptionArgs:
         return pulumi.get(self, "allow_stale")
 
     @allow_stale.setter
-    def allow_stale(self, value: Optional[_builtins.bool]):
+    def allow_stale(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_stale", value)
 
     @_builtins.property
     @pulumi.getter
-    def datacenter(self) -> Optional[_builtins.str]:
+    def datacenter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Consul datacenter to query.  Defaults to the
         same value found in `query_options` parameter specified below, or if that is
@@ -5651,39 +5651,39 @@ class GetCatalogNodesQueryOptionArgs:
         return pulumi.get(self, "datacenter")
 
     @datacenter.setter
-    def datacenter(self, value: Optional[_builtins.str]):
+    def datacenter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datacenter", value)
 
     @_builtins.property
     @pulumi.getter
-    def near(self) -> Optional[_builtins.str]:
+    def near(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "near")
 
     @near.setter
-    def near(self, value: Optional[_builtins.str]):
+    def near(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "near", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeMeta")
-    def node_meta(self) -> Optional[Mapping[str, _builtins.str]]:
+    def node_meta(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "node_meta")
 
     @node_meta.setter
-    def node_meta(self, value: Optional[Mapping[str, _builtins.str]]):
+    def node_meta(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "node_meta", value)
 
     @_builtins.property
     @pulumi.getter
-    def partition(self) -> Optional[_builtins.str]:
+    def partition(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "partition")
 
     @partition.setter
-    def partition(self, value: Optional[_builtins.str]):
+    def partition(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "partition", value)
 
     @_builtins.property
     @pulumi.getter(name="requireConsistent")
-    def require_consistent(self) -> Optional[_builtins.bool]:
+    def require_consistent(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true` force the client to perform a
         read on at least quorum servers and verify the result is the same.  Defaults
@@ -5692,12 +5692,12 @@ class GetCatalogNodesQueryOptionArgs:
         return pulumi.get(self, "require_consistent")
 
     @require_consistent.setter
-    def require_consistent(self, value: Optional[_builtins.bool]):
+    def require_consistent(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_consistent", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[_builtins.str]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the Consul ACL token to use when performing the
         request.  This defaults to the same API token configured by the `consul`
@@ -5706,24 +5706,24 @@ class GetCatalogNodesQueryOptionArgs:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[_builtins.str]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="waitIndex")
-    def wait_index(self) -> Optional[_builtins.int]:
+    def wait_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Index number used to enable blocking queries.
         """
         return pulumi.get(self, "wait_index")
 
     @wait_index.setter
-    def wait_index(self, value: Optional[_builtins.int]):
+    def wait_index(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "wait_index", value)
 
     @_builtins.property
     @pulumi.getter(name="waitTime")
-    def wait_time(self) -> Optional[_builtins.str]:
+    def wait_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Max time the client should wait for a blocking query
         to return.
@@ -5731,47 +5731,47 @@ class GetCatalogNodesQueryOptionArgs:
         return pulumi.get(self, "wait_time")
 
     @wait_time.setter
-    def wait_time(self, value: Optional[_builtins.str]):
+    def wait_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "wait_time", value)
 
 
 class GetCatalogServiceQueryOptionArgsDict(TypedDict):
-    allow_stale: NotRequired[_builtins.bool]
+    allow_stale: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true`, the default, allow responses from
     Consul servers that are followers.
     """
-    datacenter: NotRequired[_builtins.str]
+    datacenter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Consul datacenter to query.  Defaults to the
     same value found in `query_options` parameter specified below, or if that is
     empty, the `datacenter` value found in the Consul agent that this provider is
     configured to talk to.
     """
-    namespace: NotRequired[_builtins.str]
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The namespace to lookup the service.
     """
-    near: NotRequired[_builtins.str]
-    node_meta: NotRequired[Mapping[str, _builtins.str]]
-    partition: NotRequired[_builtins.str]
-    require_consistent: NotRequired[_builtins.bool]
+    near: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_meta: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    partition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    require_consistent: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true` force the client to perform a
     read on at least quorum servers and verify the result is the same.  Defaults
     to `false`.
     """
-    token: NotRequired[_builtins.str]
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the Consul ACL token to use when performing the
     request.  This defaults to the same API token configured by the `consul`
     provider but may be overridden if necessary.
     """
-    wait_index: NotRequired[_builtins.int]
+    wait_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Index number used to enable blocking queries.
     """
-    wait_time: NotRequired[_builtins.str]
+    wait_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Max time the client should wait for a blocking query
     to return.
@@ -5780,32 +5780,32 @@ class GetCatalogServiceQueryOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetCatalogServiceQueryOptionArgs:
     def __init__(__self__, *,
-                 allow_stale: Optional[_builtins.bool] = None,
-                 datacenter: Optional[_builtins.str] = None,
-                 namespace: Optional[_builtins.str] = None,
-                 near: Optional[_builtins.str] = None,
-                 node_meta: Optional[Mapping[str, _builtins.str]] = None,
-                 partition: Optional[_builtins.str] = None,
-                 require_consistent: Optional[_builtins.bool] = None,
-                 token: Optional[_builtins.str] = None,
-                 wait_index: Optional[_builtins.int] = None,
-                 wait_time: Optional[_builtins.str] = None):
+                 allow_stale: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datacenter: pulumi.Input[Optional[_builtins.str]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 near: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_meta: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 partition: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_consistent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_stale: When `true`, the default, allow responses from
+        :param pulumi.Input[_builtins.bool] allow_stale: When `true`, the default, allow responses from
                Consul servers that are followers.
-        :param _builtins.str datacenter: The Consul datacenter to query.  Defaults to the
+        :param pulumi.Input[_builtins.str] datacenter: The Consul datacenter to query.  Defaults to the
                same value found in `query_options` parameter specified below, or if that is
                empty, the `datacenter` value found in the Consul agent that this provider is
                configured to talk to.
-        :param _builtins.str namespace: The namespace to lookup the service.
-        :param _builtins.bool require_consistent: When `true` force the client to perform a
+        :param pulumi.Input[_builtins.str] namespace: The namespace to lookup the service.
+        :param pulumi.Input[_builtins.bool] require_consistent: When `true` force the client to perform a
                read on at least quorum servers and verify the result is the same.  Defaults
                to `false`.
-        :param _builtins.str token: Specify the Consul ACL token to use when performing the
+        :param pulumi.Input[_builtins.str] token: Specify the Consul ACL token to use when performing the
                request.  This defaults to the same API token configured by the `consul`
                provider but may be overridden if necessary.
-        :param _builtins.int wait_index: Index number used to enable blocking queries.
-        :param _builtins.str wait_time: Max time the client should wait for a blocking query
+        :param pulumi.Input[_builtins.int] wait_index: Index number used to enable blocking queries.
+        :param pulumi.Input[_builtins.str] wait_time: Max time the client should wait for a blocking query
                to return.
         """
         if allow_stale is not None:
@@ -5831,7 +5831,7 @@ class GetCatalogServiceQueryOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowStale")
-    def allow_stale(self) -> Optional[_builtins.bool]:
+    def allow_stale(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true`, the default, allow responses from
         Consul servers that are followers.
@@ -5839,12 +5839,12 @@ class GetCatalogServiceQueryOptionArgs:
         return pulumi.get(self, "allow_stale")
 
     @allow_stale.setter
-    def allow_stale(self, value: Optional[_builtins.bool]):
+    def allow_stale(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_stale", value)
 
     @_builtins.property
     @pulumi.getter
-    def datacenter(self) -> Optional[_builtins.str]:
+    def datacenter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Consul datacenter to query.  Defaults to the
         same value found in `query_options` parameter specified below, or if that is
@@ -5854,51 +5854,51 @@ class GetCatalogServiceQueryOptionArgs:
         return pulumi.get(self, "datacenter")
 
     @datacenter.setter
-    def datacenter(self, value: Optional[_builtins.str]):
+    def datacenter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datacenter", value)
 
     @_builtins.property
     @pulumi.getter
-    def namespace(self) -> Optional[_builtins.str]:
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The namespace to lookup the service.
         """
         return pulumi.get(self, "namespace")
 
     @namespace.setter
-    def namespace(self, value: Optional[_builtins.str]):
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "namespace", value)
 
     @_builtins.property
     @pulumi.getter
-    def near(self) -> Optional[_builtins.str]:
+    def near(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "near")
 
     @near.setter
-    def near(self, value: Optional[_builtins.str]):
+    def near(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "near", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeMeta")
-    def node_meta(self) -> Optional[Mapping[str, _builtins.str]]:
+    def node_meta(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "node_meta")
 
     @node_meta.setter
-    def node_meta(self, value: Optional[Mapping[str, _builtins.str]]):
+    def node_meta(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "node_meta", value)
 
     @_builtins.property
     @pulumi.getter
-    def partition(self) -> Optional[_builtins.str]:
+    def partition(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "partition")
 
     @partition.setter
-    def partition(self, value: Optional[_builtins.str]):
+    def partition(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "partition", value)
 
     @_builtins.property
     @pulumi.getter(name="requireConsistent")
-    def require_consistent(self) -> Optional[_builtins.bool]:
+    def require_consistent(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true` force the client to perform a
         read on at least quorum servers and verify the result is the same.  Defaults
@@ -5907,12 +5907,12 @@ class GetCatalogServiceQueryOptionArgs:
         return pulumi.get(self, "require_consistent")
 
     @require_consistent.setter
-    def require_consistent(self, value: Optional[_builtins.bool]):
+    def require_consistent(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_consistent", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[_builtins.str]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the Consul ACL token to use when performing the
         request.  This defaults to the same API token configured by the `consul`
@@ -5921,24 +5921,24 @@ class GetCatalogServiceQueryOptionArgs:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[_builtins.str]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="waitIndex")
-    def wait_index(self) -> Optional[_builtins.int]:
+    def wait_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Index number used to enable blocking queries.
         """
         return pulumi.get(self, "wait_index")
 
     @wait_index.setter
-    def wait_index(self, value: Optional[_builtins.int]):
+    def wait_index(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "wait_index", value)
 
     @_builtins.property
     @pulumi.getter(name="waitTime")
-    def wait_time(self) -> Optional[_builtins.str]:
+    def wait_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Max time the client should wait for a blocking query
         to return.
@@ -5946,47 +5946,47 @@ class GetCatalogServiceQueryOptionArgs:
         return pulumi.get(self, "wait_time")
 
     @wait_time.setter
-    def wait_time(self, value: Optional[_builtins.str]):
+    def wait_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "wait_time", value)
 
 
 class GetCatalogServicesQueryOptionArgsDict(TypedDict):
-    allow_stale: NotRequired[_builtins.bool]
+    allow_stale: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true`, the default, allow responses from
     Consul servers that are followers.
     """
-    datacenter: NotRequired[_builtins.str]
+    datacenter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Consul datacenter to query.  Defaults to the
     same value found in `query_options` parameter specified below, or if that is
     empty, the `datacenter` value found in the Consul agent that this provider is
     configured to talk to.
     """
-    namespace: NotRequired[_builtins.str]
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The namespace to lookup the services.
     """
-    near: NotRequired[_builtins.str]
-    node_meta: NotRequired[Mapping[str, _builtins.str]]
-    partition: NotRequired[_builtins.str]
-    require_consistent: NotRequired[_builtins.bool]
+    near: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_meta: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    partition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    require_consistent: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true` force the client to perform a
     read on at least quorum servers and verify the result is the same.  Defaults
     to `false`.
     """
-    token: NotRequired[_builtins.str]
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the Consul ACL token to use when performing the
     request.  This defaults to the same API token configured by the `consul`
     provider but may be overridden if necessary.
     """
-    wait_index: NotRequired[_builtins.int]
+    wait_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Index number used to enable blocking queries.
     """
-    wait_time: NotRequired[_builtins.str]
+    wait_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Max time the client should wait for a blocking query
     to return.
@@ -5995,32 +5995,32 @@ class GetCatalogServicesQueryOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetCatalogServicesQueryOptionArgs:
     def __init__(__self__, *,
-                 allow_stale: Optional[_builtins.bool] = None,
-                 datacenter: Optional[_builtins.str] = None,
-                 namespace: Optional[_builtins.str] = None,
-                 near: Optional[_builtins.str] = None,
-                 node_meta: Optional[Mapping[str, _builtins.str]] = None,
-                 partition: Optional[_builtins.str] = None,
-                 require_consistent: Optional[_builtins.bool] = None,
-                 token: Optional[_builtins.str] = None,
-                 wait_index: Optional[_builtins.int] = None,
-                 wait_time: Optional[_builtins.str] = None):
+                 allow_stale: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datacenter: pulumi.Input[Optional[_builtins.str]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 near: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_meta: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 partition: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_consistent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_stale: When `true`, the default, allow responses from
+        :param pulumi.Input[_builtins.bool] allow_stale: When `true`, the default, allow responses from
                Consul servers that are followers.
-        :param _builtins.str datacenter: The Consul datacenter to query.  Defaults to the
+        :param pulumi.Input[_builtins.str] datacenter: The Consul datacenter to query.  Defaults to the
                same value found in `query_options` parameter specified below, or if that is
                empty, the `datacenter` value found in the Consul agent that this provider is
                configured to talk to.
-        :param _builtins.str namespace: The namespace to lookup the services.
-        :param _builtins.bool require_consistent: When `true` force the client to perform a
+        :param pulumi.Input[_builtins.str] namespace: The namespace to lookup the services.
+        :param pulumi.Input[_builtins.bool] require_consistent: When `true` force the client to perform a
                read on at least quorum servers and verify the result is the same.  Defaults
                to `false`.
-        :param _builtins.str token: Specify the Consul ACL token to use when performing the
+        :param pulumi.Input[_builtins.str] token: Specify the Consul ACL token to use when performing the
                request.  This defaults to the same API token configured by the `consul`
                provider but may be overridden if necessary.
-        :param _builtins.int wait_index: Index number used to enable blocking queries.
-        :param _builtins.str wait_time: Max time the client should wait for a blocking query
+        :param pulumi.Input[_builtins.int] wait_index: Index number used to enable blocking queries.
+        :param pulumi.Input[_builtins.str] wait_time: Max time the client should wait for a blocking query
                to return.
         """
         if allow_stale is not None:
@@ -6046,7 +6046,7 @@ class GetCatalogServicesQueryOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowStale")
-    def allow_stale(self) -> Optional[_builtins.bool]:
+    def allow_stale(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true`, the default, allow responses from
         Consul servers that are followers.
@@ -6054,12 +6054,12 @@ class GetCatalogServicesQueryOptionArgs:
         return pulumi.get(self, "allow_stale")
 
     @allow_stale.setter
-    def allow_stale(self, value: Optional[_builtins.bool]):
+    def allow_stale(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_stale", value)
 
     @_builtins.property
     @pulumi.getter
-    def datacenter(self) -> Optional[_builtins.str]:
+    def datacenter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Consul datacenter to query.  Defaults to the
         same value found in `query_options` parameter specified below, or if that is
@@ -6069,51 +6069,51 @@ class GetCatalogServicesQueryOptionArgs:
         return pulumi.get(self, "datacenter")
 
     @datacenter.setter
-    def datacenter(self, value: Optional[_builtins.str]):
+    def datacenter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datacenter", value)
 
     @_builtins.property
     @pulumi.getter
-    def namespace(self) -> Optional[_builtins.str]:
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The namespace to lookup the services.
         """
         return pulumi.get(self, "namespace")
 
     @namespace.setter
-    def namespace(self, value: Optional[_builtins.str]):
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "namespace", value)
 
     @_builtins.property
     @pulumi.getter
-    def near(self) -> Optional[_builtins.str]:
+    def near(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "near")
 
     @near.setter
-    def near(self, value: Optional[_builtins.str]):
+    def near(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "near", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeMeta")
-    def node_meta(self) -> Optional[Mapping[str, _builtins.str]]:
+    def node_meta(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "node_meta")
 
     @node_meta.setter
-    def node_meta(self, value: Optional[Mapping[str, _builtins.str]]):
+    def node_meta(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "node_meta", value)
 
     @_builtins.property
     @pulumi.getter
-    def partition(self) -> Optional[_builtins.str]:
+    def partition(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "partition")
 
     @partition.setter
-    def partition(self, value: Optional[_builtins.str]):
+    def partition(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "partition", value)
 
     @_builtins.property
     @pulumi.getter(name="requireConsistent")
-    def require_consistent(self) -> Optional[_builtins.bool]:
+    def require_consistent(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true` force the client to perform a
         read on at least quorum servers and verify the result is the same.  Defaults
@@ -6122,12 +6122,12 @@ class GetCatalogServicesQueryOptionArgs:
         return pulumi.get(self, "require_consistent")
 
     @require_consistent.setter
-    def require_consistent(self, value: Optional[_builtins.bool]):
+    def require_consistent(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_consistent", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[_builtins.str]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the Consul ACL token to use when performing the
         request.  This defaults to the same API token configured by the `consul`
@@ -6136,24 +6136,24 @@ class GetCatalogServicesQueryOptionArgs:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[_builtins.str]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="waitIndex")
-    def wait_index(self) -> Optional[_builtins.int]:
+    def wait_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Index number used to enable blocking queries.
         """
         return pulumi.get(self, "wait_index")
 
     @wait_index.setter
-    def wait_index(self, value: Optional[_builtins.int]):
+    def wait_index(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "wait_index", value)
 
     @_builtins.property
     @pulumi.getter(name="waitTime")
-    def wait_time(self) -> Optional[_builtins.str]:
+    def wait_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Max time the client should wait for a blocking query
         to return.
@@ -6161,24 +6161,24 @@ class GetCatalogServicesQueryOptionArgs:
         return pulumi.get(self, "wait_time")
 
     @wait_time.setter
-    def wait_time(self, value: Optional[_builtins.str]):
+    def wait_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "wait_time", value)
 
 
 class GetKeyPrefixSubkeyCollectionArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     This is the name of the key. This value of the
     key is exposed as `var.<name>`. This is not the path of the subkey
     in Consul.
     """
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     This is the subkey path in Consul (which will be appended
     to the given `path_prefix`) to construct the full key that will be used
     to read the value.
     """
-    default: NotRequired[_builtins.str]
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     This is the default value to set for `var.<name>`
     if the key does not exist in Consul. Defaults to an empty string.
@@ -6187,17 +6187,17 @@ class GetKeyPrefixSubkeyCollectionArgsDict(TypedDict):
 @pulumi.input_type
 class GetKeyPrefixSubkeyCollectionArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 path: _builtins.str,
-                 default: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str],
+                 default: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: This is the name of the key. This value of the
+        :param pulumi.Input[_builtins.str] name: This is the name of the key. This value of the
                key is exposed as `var.<name>`. This is not the path of the subkey
                in Consul.
-        :param _builtins.str path: This is the subkey path in Consul (which will be appended
+        :param pulumi.Input[_builtins.str] path: This is the subkey path in Consul (which will be appended
                to the given `path_prefix`) to construct the full key that will be used
                to read the value.
-        :param _builtins.str default: This is the default value to set for `var.<name>`
+        :param pulumi.Input[_builtins.str] default: This is the default value to set for `var.<name>`
                if the key does not exist in Consul. Defaults to an empty string.
         """
         pulumi.set(__self__, "name", name)
@@ -6207,7 +6207,7 @@ class GetKeyPrefixSubkeyCollectionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         This is the name of the key. This value of the
         key is exposed as `var.<name>`. This is not the path of the subkey
@@ -6216,12 +6216,12 @@ class GetKeyPrefixSubkeyCollectionArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         This is the subkey path in Consul (which will be appended
         to the given `path_prefix`) to construct the full key that will be used
@@ -6230,12 +6230,12 @@ class GetKeyPrefixSubkeyCollectionArgs:
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter
-    def default(self) -> Optional[_builtins.str]:
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         This is the default value to set for `var.<name>`
         if the key does not exist in Consul. Defaults to an empty string.
@@ -6243,20 +6243,20 @@ class GetKeyPrefixSubkeyCollectionArgs:
         return pulumi.get(self, "default")
 
     @default.setter
-    def default(self, value: Optional[_builtins.str]):
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "default", value)
 
 
 class GetKeysKeyArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     This is the name of the key. This value of the key is exposed as `var.<name>`. This is not the path of the key in Consul.
     """
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     This is the path in Consul that should be read or written to.
     """
-    default: NotRequired[_builtins.str]
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     This is the default value to set for `var.<name>` if the key does not exist in Consul. Defaults to an empty string.
     """
@@ -6264,13 +6264,13 @@ class GetKeysKeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetKeysKeyArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 path: _builtins.str,
-                 default: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str],
+                 default: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: This is the name of the key. This value of the key is exposed as `var.<name>`. This is not the path of the key in Consul.
-        :param _builtins.str path: This is the path in Consul that should be read or written to.
-        :param _builtins.str default: This is the default value to set for `var.<name>` if the key does not exist in Consul. Defaults to an empty string.
+        :param pulumi.Input[_builtins.str] name: This is the name of the key. This value of the key is exposed as `var.<name>`. This is not the path of the key in Consul.
+        :param pulumi.Input[_builtins.str] path: This is the path in Consul that should be read or written to.
+        :param pulumi.Input[_builtins.str] default: This is the default value to set for `var.<name>` if the key does not exist in Consul. Defaults to an empty string.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "path", path)
@@ -6279,74 +6279,74 @@ class GetKeysKeyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         This is the name of the key. This value of the key is exposed as `var.<name>`. This is not the path of the key in Consul.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         This is the path in Consul that should be read or written to.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter
-    def default(self) -> Optional[_builtins.str]:
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         This is the default value to set for `var.<name>` if the key does not exist in Consul. Defaults to an empty string.
         """
         return pulumi.get(self, "default")
 
     @default.setter
-    def default(self, value: Optional[_builtins.str]):
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "default", value)
 
 
 class GetNodesQueryOptionArgsDict(TypedDict):
-    allow_stale: NotRequired[_builtins.bool]
+    allow_stale: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true`, the default, allow responses from
     Consul servers that are followers.
     """
-    datacenter: NotRequired[_builtins.str]
+    datacenter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Consul datacenter to query.  Defaults to the
     same value found in `query_options` parameter specified below, or if that is
     empty, the `datacenter` value found in the Consul agent that this provider is
     configured to talk to then the datacenter in the provider setup.
     """
-    near: NotRequired[_builtins.str]
-    node_meta: NotRequired[Mapping[str, _builtins.str]]
-    partition: NotRequired[_builtins.str]
-    require_consistent: NotRequired[_builtins.bool]
+    near: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_meta: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    partition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    require_consistent: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true` force the client to perform a
     read on at least quorum servers and verify the result is the same.  Defaults
     to `false`.
     """
-    token: NotRequired[_builtins.str]
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the Consul ACL token to use when performing the
     request.  This defaults to the same API token configured by the `consul`
     provider but may be overridden if necessary.
     """
-    wait_index: NotRequired[_builtins.int]
+    wait_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Index number used to enable blocking queries.
     """
-    wait_time: NotRequired[_builtins.str]
+    wait_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Max time the client should wait for a blocking query
     to return.
@@ -6355,30 +6355,30 @@ class GetNodesQueryOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetNodesQueryOptionArgs:
     def __init__(__self__, *,
-                 allow_stale: Optional[_builtins.bool] = None,
-                 datacenter: Optional[_builtins.str] = None,
-                 near: Optional[_builtins.str] = None,
-                 node_meta: Optional[Mapping[str, _builtins.str]] = None,
-                 partition: Optional[_builtins.str] = None,
-                 require_consistent: Optional[_builtins.bool] = None,
-                 token: Optional[_builtins.str] = None,
-                 wait_index: Optional[_builtins.int] = None,
-                 wait_time: Optional[_builtins.str] = None):
+                 allow_stale: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datacenter: pulumi.Input[Optional[_builtins.str]] = None,
+                 near: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_meta: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 partition: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_consistent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_stale: When `true`, the default, allow responses from
+        :param pulumi.Input[_builtins.bool] allow_stale: When `true`, the default, allow responses from
                Consul servers that are followers.
-        :param _builtins.str datacenter: The Consul datacenter to query.  Defaults to the
+        :param pulumi.Input[_builtins.str] datacenter: The Consul datacenter to query.  Defaults to the
                same value found in `query_options` parameter specified below, or if that is
                empty, the `datacenter` value found in the Consul agent that this provider is
                configured to talk to then the datacenter in the provider setup.
-        :param _builtins.bool require_consistent: When `true` force the client to perform a
+        :param pulumi.Input[_builtins.bool] require_consistent: When `true` force the client to perform a
                read on at least quorum servers and verify the result is the same.  Defaults
                to `false`.
-        :param _builtins.str token: Specify the Consul ACL token to use when performing the
+        :param pulumi.Input[_builtins.str] token: Specify the Consul ACL token to use when performing the
                request.  This defaults to the same API token configured by the `consul`
                provider but may be overridden if necessary.
-        :param _builtins.int wait_index: Index number used to enable blocking queries.
-        :param _builtins.str wait_time: Max time the client should wait for a blocking query
+        :param pulumi.Input[_builtins.int] wait_index: Index number used to enable blocking queries.
+        :param pulumi.Input[_builtins.str] wait_time: Max time the client should wait for a blocking query
                to return.
         """
         if allow_stale is not None:
@@ -6402,7 +6402,7 @@ class GetNodesQueryOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowStale")
-    def allow_stale(self) -> Optional[_builtins.bool]:
+    def allow_stale(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true`, the default, allow responses from
         Consul servers that are followers.
@@ -6410,12 +6410,12 @@ class GetNodesQueryOptionArgs:
         return pulumi.get(self, "allow_stale")
 
     @allow_stale.setter
-    def allow_stale(self, value: Optional[_builtins.bool]):
+    def allow_stale(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_stale", value)
 
     @_builtins.property
     @pulumi.getter
-    def datacenter(self) -> Optional[_builtins.str]:
+    def datacenter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Consul datacenter to query.  Defaults to the
         same value found in `query_options` parameter specified below, or if that is
@@ -6425,39 +6425,39 @@ class GetNodesQueryOptionArgs:
         return pulumi.get(self, "datacenter")
 
     @datacenter.setter
-    def datacenter(self, value: Optional[_builtins.str]):
+    def datacenter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datacenter", value)
 
     @_builtins.property
     @pulumi.getter
-    def near(self) -> Optional[_builtins.str]:
+    def near(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "near")
 
     @near.setter
-    def near(self, value: Optional[_builtins.str]):
+    def near(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "near", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeMeta")
-    def node_meta(self) -> Optional[Mapping[str, _builtins.str]]:
+    def node_meta(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "node_meta")
 
     @node_meta.setter
-    def node_meta(self, value: Optional[Mapping[str, _builtins.str]]):
+    def node_meta(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "node_meta", value)
 
     @_builtins.property
     @pulumi.getter
-    def partition(self) -> Optional[_builtins.str]:
+    def partition(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "partition")
 
     @partition.setter
-    def partition(self, value: Optional[_builtins.str]):
+    def partition(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "partition", value)
 
     @_builtins.property
     @pulumi.getter(name="requireConsistent")
-    def require_consistent(self) -> Optional[_builtins.bool]:
+    def require_consistent(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true` force the client to perform a
         read on at least quorum servers and verify the result is the same.  Defaults
@@ -6466,12 +6466,12 @@ class GetNodesQueryOptionArgs:
         return pulumi.get(self, "require_consistent")
 
     @require_consistent.setter
-    def require_consistent(self, value: Optional[_builtins.bool]):
+    def require_consistent(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_consistent", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[_builtins.str]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the Consul ACL token to use when performing the
         request.  This defaults to the same API token configured by the `consul`
@@ -6480,24 +6480,24 @@ class GetNodesQueryOptionArgs:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[_builtins.str]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="waitIndex")
-    def wait_index(self) -> Optional[_builtins.int]:
+    def wait_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Index number used to enable blocking queries.
         """
         return pulumi.get(self, "wait_index")
 
     @wait_index.setter
-    def wait_index(self, value: Optional[_builtins.int]):
+    def wait_index(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "wait_index", value)
 
     @_builtins.property
     @pulumi.getter(name="waitTime")
-    def wait_time(self) -> Optional[_builtins.str]:
+    def wait_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Max time the client should wait for a blocking query
         to return.
@@ -6505,47 +6505,47 @@ class GetNodesQueryOptionArgs:
         return pulumi.get(self, "wait_time")
 
     @wait_time.setter
-    def wait_time(self, value: Optional[_builtins.str]):
+    def wait_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "wait_time", value)
 
 
 class GetServiceQueryOptionArgsDict(TypedDict):
-    allow_stale: NotRequired[_builtins.bool]
+    allow_stale: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true`, the default, allow responses from
     Consul servers that are followers.
     """
-    datacenter: NotRequired[_builtins.str]
+    datacenter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Consul datacenter to query.  Defaults to the
     same value found in `query_options` parameter specified below, or if that is
     empty, the `datacenter` value found in the Consul agent that this provider is
     configured to talk to.
     """
-    namespace: NotRequired[_builtins.str]
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The namespace to lookup the service.
     """
-    near: NotRequired[_builtins.str]
-    node_meta: NotRequired[Mapping[str, _builtins.str]]
-    partition: NotRequired[_builtins.str]
-    require_consistent: NotRequired[_builtins.bool]
+    near: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_meta: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    partition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    require_consistent: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true` force the client to perform a
     read on at least quorum servers and verify the result is the same.  Defaults
     to `false`.
     """
-    token: NotRequired[_builtins.str]
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the Consul ACL token to use when performing the
     request.  This defaults to the same API token configured by the `consul`
     provider but may be overridden if necessary.
     """
-    wait_index: NotRequired[_builtins.int]
+    wait_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Index number used to enable blocking queries.
     """
-    wait_time: NotRequired[_builtins.str]
+    wait_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Max time the client should wait for a blocking query
     to return.
@@ -6554,32 +6554,32 @@ class GetServiceQueryOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetServiceQueryOptionArgs:
     def __init__(__self__, *,
-                 allow_stale: Optional[_builtins.bool] = None,
-                 datacenter: Optional[_builtins.str] = None,
-                 namespace: Optional[_builtins.str] = None,
-                 near: Optional[_builtins.str] = None,
-                 node_meta: Optional[Mapping[str, _builtins.str]] = None,
-                 partition: Optional[_builtins.str] = None,
-                 require_consistent: Optional[_builtins.bool] = None,
-                 token: Optional[_builtins.str] = None,
-                 wait_index: Optional[_builtins.int] = None,
-                 wait_time: Optional[_builtins.str] = None):
+                 allow_stale: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datacenter: pulumi.Input[Optional[_builtins.str]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 near: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_meta: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 partition: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_consistent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_stale: When `true`, the default, allow responses from
+        :param pulumi.Input[_builtins.bool] allow_stale: When `true`, the default, allow responses from
                Consul servers that are followers.
-        :param _builtins.str datacenter: The Consul datacenter to query.  Defaults to the
+        :param pulumi.Input[_builtins.str] datacenter: The Consul datacenter to query.  Defaults to the
                same value found in `query_options` parameter specified below, or if that is
                empty, the `datacenter` value found in the Consul agent that this provider is
                configured to talk to.
-        :param _builtins.str namespace: The namespace to lookup the service.
-        :param _builtins.bool require_consistent: When `true` force the client to perform a
+        :param pulumi.Input[_builtins.str] namespace: The namespace to lookup the service.
+        :param pulumi.Input[_builtins.bool] require_consistent: When `true` force the client to perform a
                read on at least quorum servers and verify the result is the same.  Defaults
                to `false`.
-        :param _builtins.str token: Specify the Consul ACL token to use when performing the
+        :param pulumi.Input[_builtins.str] token: Specify the Consul ACL token to use when performing the
                request.  This defaults to the same API token configured by the `consul`
                provider but may be overridden if necessary.
-        :param _builtins.int wait_index: Index number used to enable blocking queries.
-        :param _builtins.str wait_time: Max time the client should wait for a blocking query
+        :param pulumi.Input[_builtins.int] wait_index: Index number used to enable blocking queries.
+        :param pulumi.Input[_builtins.str] wait_time: Max time the client should wait for a blocking query
                to return.
         """
         if allow_stale is not None:
@@ -6605,7 +6605,7 @@ class GetServiceQueryOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowStale")
-    def allow_stale(self) -> Optional[_builtins.bool]:
+    def allow_stale(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true`, the default, allow responses from
         Consul servers that are followers.
@@ -6613,12 +6613,12 @@ class GetServiceQueryOptionArgs:
         return pulumi.get(self, "allow_stale")
 
     @allow_stale.setter
-    def allow_stale(self, value: Optional[_builtins.bool]):
+    def allow_stale(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_stale", value)
 
     @_builtins.property
     @pulumi.getter
-    def datacenter(self) -> Optional[_builtins.str]:
+    def datacenter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Consul datacenter to query.  Defaults to the
         same value found in `query_options` parameter specified below, or if that is
@@ -6628,51 +6628,51 @@ class GetServiceQueryOptionArgs:
         return pulumi.get(self, "datacenter")
 
     @datacenter.setter
-    def datacenter(self, value: Optional[_builtins.str]):
+    def datacenter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datacenter", value)
 
     @_builtins.property
     @pulumi.getter
-    def namespace(self) -> Optional[_builtins.str]:
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The namespace to lookup the service.
         """
         return pulumi.get(self, "namespace")
 
     @namespace.setter
-    def namespace(self, value: Optional[_builtins.str]):
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "namespace", value)
 
     @_builtins.property
     @pulumi.getter
-    def near(self) -> Optional[_builtins.str]:
+    def near(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "near")
 
     @near.setter
-    def near(self, value: Optional[_builtins.str]):
+    def near(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "near", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeMeta")
-    def node_meta(self) -> Optional[Mapping[str, _builtins.str]]:
+    def node_meta(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "node_meta")
 
     @node_meta.setter
-    def node_meta(self, value: Optional[Mapping[str, _builtins.str]]):
+    def node_meta(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "node_meta", value)
 
     @_builtins.property
     @pulumi.getter
-    def partition(self) -> Optional[_builtins.str]:
+    def partition(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "partition")
 
     @partition.setter
-    def partition(self, value: Optional[_builtins.str]):
+    def partition(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "partition", value)
 
     @_builtins.property
     @pulumi.getter(name="requireConsistent")
-    def require_consistent(self) -> Optional[_builtins.bool]:
+    def require_consistent(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true` force the client to perform a
         read on at least quorum servers and verify the result is the same.  Defaults
@@ -6681,12 +6681,12 @@ class GetServiceQueryOptionArgs:
         return pulumi.get(self, "require_consistent")
 
     @require_consistent.setter
-    def require_consistent(self, value: Optional[_builtins.bool]):
+    def require_consistent(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_consistent", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[_builtins.str]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the Consul ACL token to use when performing the
         request.  This defaults to the same API token configured by the `consul`
@@ -6695,24 +6695,24 @@ class GetServiceQueryOptionArgs:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[_builtins.str]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="waitIndex")
-    def wait_index(self) -> Optional[_builtins.int]:
+    def wait_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Index number used to enable blocking queries.
         """
         return pulumi.get(self, "wait_index")
 
     @wait_index.setter
-    def wait_index(self, value: Optional[_builtins.int]):
+    def wait_index(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "wait_index", value)
 
     @_builtins.property
     @pulumi.getter(name="waitTime")
-    def wait_time(self) -> Optional[_builtins.str]:
+    def wait_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Max time the client should wait for a blocking query
         to return.
@@ -6720,47 +6720,47 @@ class GetServiceQueryOptionArgs:
         return pulumi.get(self, "wait_time")
 
     @wait_time.setter
-    def wait_time(self, value: Optional[_builtins.str]):
+    def wait_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "wait_time", value)
 
 
 class GetServicesQueryOptionArgsDict(TypedDict):
-    allow_stale: NotRequired[_builtins.bool]
+    allow_stale: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true`, the default, allow responses from
     Consul servers that are followers.
     """
-    datacenter: NotRequired[_builtins.str]
+    datacenter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The Consul datacenter to query.  Defaults to the
     same value found in `query_options` parameter specified below, or if that is
     empty, the `datacenter` value found in the Consul agent that this provider is
     configured to talk to.
     """
-    namespace: NotRequired[_builtins.str]
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The namespace to lookup the services.
     """
-    near: NotRequired[_builtins.str]
-    node_meta: NotRequired[Mapping[str, _builtins.str]]
-    partition: NotRequired[_builtins.str]
-    require_consistent: NotRequired[_builtins.bool]
+    near: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    node_meta: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    partition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    require_consistent: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When `true` force the client to perform a
     read on at least quorum servers and verify the result is the same.  Defaults
     to `false`.
     """
-    token: NotRequired[_builtins.str]
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the Consul ACL token to use when performing the
     request.  This defaults to the same API token configured by the `consul`
     provider but may be overridden if necessary.
     """
-    wait_index: NotRequired[_builtins.int]
+    wait_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Index number used to enable blocking queries.
     """
-    wait_time: NotRequired[_builtins.str]
+    wait_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Max time the client should wait for a blocking query
     to return.
@@ -6769,32 +6769,32 @@ class GetServicesQueryOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetServicesQueryOptionArgs:
     def __init__(__self__, *,
-                 allow_stale: Optional[_builtins.bool] = None,
-                 datacenter: Optional[_builtins.str] = None,
-                 namespace: Optional[_builtins.str] = None,
-                 near: Optional[_builtins.str] = None,
-                 node_meta: Optional[Mapping[str, _builtins.str]] = None,
-                 partition: Optional[_builtins.str] = None,
-                 require_consistent: Optional[_builtins.bool] = None,
-                 token: Optional[_builtins.str] = None,
-                 wait_index: Optional[_builtins.int] = None,
-                 wait_time: Optional[_builtins.str] = None):
+                 allow_stale: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datacenter: pulumi.Input[Optional[_builtins.str]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 near: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_meta: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 partition: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_consistent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 wait_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_stale: When `true`, the default, allow responses from
+        :param pulumi.Input[_builtins.bool] allow_stale: When `true`, the default, allow responses from
                Consul servers that are followers.
-        :param _builtins.str datacenter: The Consul datacenter to query.  Defaults to the
+        :param pulumi.Input[_builtins.str] datacenter: The Consul datacenter to query.  Defaults to the
                same value found in `query_options` parameter specified below, or if that is
                empty, the `datacenter` value found in the Consul agent that this provider is
                configured to talk to.
-        :param _builtins.str namespace: The namespace to lookup the services.
-        :param _builtins.bool require_consistent: When `true` force the client to perform a
+        :param pulumi.Input[_builtins.str] namespace: The namespace to lookup the services.
+        :param pulumi.Input[_builtins.bool] require_consistent: When `true` force the client to perform a
                read on at least quorum servers and verify the result is the same.  Defaults
                to `false`.
-        :param _builtins.str token: Specify the Consul ACL token to use when performing the
+        :param pulumi.Input[_builtins.str] token: Specify the Consul ACL token to use when performing the
                request.  This defaults to the same API token configured by the `consul`
                provider but may be overridden if necessary.
-        :param _builtins.int wait_index: Index number used to enable blocking queries.
-        :param _builtins.str wait_time: Max time the client should wait for a blocking query
+        :param pulumi.Input[_builtins.int] wait_index: Index number used to enable blocking queries.
+        :param pulumi.Input[_builtins.str] wait_time: Max time the client should wait for a blocking query
                to return.
         """
         if allow_stale is not None:
@@ -6820,7 +6820,7 @@ class GetServicesQueryOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowStale")
-    def allow_stale(self) -> Optional[_builtins.bool]:
+    def allow_stale(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true`, the default, allow responses from
         Consul servers that are followers.
@@ -6828,12 +6828,12 @@ class GetServicesQueryOptionArgs:
         return pulumi.get(self, "allow_stale")
 
     @allow_stale.setter
-    def allow_stale(self, value: Optional[_builtins.bool]):
+    def allow_stale(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_stale", value)
 
     @_builtins.property
     @pulumi.getter
-    def datacenter(self) -> Optional[_builtins.str]:
+    def datacenter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Consul datacenter to query.  Defaults to the
         same value found in `query_options` parameter specified below, or if that is
@@ -6843,51 +6843,51 @@ class GetServicesQueryOptionArgs:
         return pulumi.get(self, "datacenter")
 
     @datacenter.setter
-    def datacenter(self, value: Optional[_builtins.str]):
+    def datacenter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datacenter", value)
 
     @_builtins.property
     @pulumi.getter
-    def namespace(self) -> Optional[_builtins.str]:
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The namespace to lookup the services.
         """
         return pulumi.get(self, "namespace")
 
     @namespace.setter
-    def namespace(self, value: Optional[_builtins.str]):
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "namespace", value)
 
     @_builtins.property
     @pulumi.getter
-    def near(self) -> Optional[_builtins.str]:
+    def near(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "near")
 
     @near.setter
-    def near(self, value: Optional[_builtins.str]):
+    def near(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "near", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeMeta")
-    def node_meta(self) -> Optional[Mapping[str, _builtins.str]]:
+    def node_meta(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "node_meta")
 
     @node_meta.setter
-    def node_meta(self, value: Optional[Mapping[str, _builtins.str]]):
+    def node_meta(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "node_meta", value)
 
     @_builtins.property
     @pulumi.getter
-    def partition(self) -> Optional[_builtins.str]:
+    def partition(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "partition")
 
     @partition.setter
-    def partition(self, value: Optional[_builtins.str]):
+    def partition(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "partition", value)
 
     @_builtins.property
     @pulumi.getter(name="requireConsistent")
-    def require_consistent(self) -> Optional[_builtins.bool]:
+    def require_consistent(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true` force the client to perform a
         read on at least quorum servers and verify the result is the same.  Defaults
@@ -6896,12 +6896,12 @@ class GetServicesQueryOptionArgs:
         return pulumi.get(self, "require_consistent")
 
     @require_consistent.setter
-    def require_consistent(self, value: Optional[_builtins.bool]):
+    def require_consistent(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_consistent", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[_builtins.str]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the Consul ACL token to use when performing the
         request.  This defaults to the same API token configured by the `consul`
@@ -6910,24 +6910,24 @@ class GetServicesQueryOptionArgs:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[_builtins.str]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="waitIndex")
-    def wait_index(self) -> Optional[_builtins.int]:
+    def wait_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Index number used to enable blocking queries.
         """
         return pulumi.get(self, "wait_index")
 
     @wait_index.setter
-    def wait_index(self, value: Optional[_builtins.int]):
+    def wait_index(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "wait_index", value)
 
     @_builtins.property
     @pulumi.getter(name="waitTime")
-    def wait_time(self) -> Optional[_builtins.str]:
+    def wait_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Max time the client should wait for a blocking query
         to return.
@@ -6935,7 +6935,7 @@ class GetServicesQueryOptionArgs:
         return pulumi.get(self, "wait_time")
 
     @wait_time.setter
-    def wait_time(self, value: Optional[_builtins.str]):
+    def wait_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "wait_time", value)
 
 
